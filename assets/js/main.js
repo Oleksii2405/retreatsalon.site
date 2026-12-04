@@ -88,11 +88,17 @@
 
    function formatUaPhone(raw) {
          var digits = raw.replace(/\D/g, '');
-         if (digits.startsWith('380')) {
-                 digits = digits.slice(3);
-         }
-         while (digits.startsWith('0')) {
-                 digits = digits.slice(1);
+         var stripped = true;
+         while (stripped) {
+                 stripped = false;
+                 if (digits.startsWith('380')) {
+                         digits = digits.slice(3);
+                         stripped = true;
+                 }
+                 if (digits.startsWith('0')) {
+                         digits = digits.slice(1);
+                         stripped = true;
+                 }
          }
          digits = digits.slice(0, 9);
          var out = '+380';
